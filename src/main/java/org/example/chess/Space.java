@@ -11,29 +11,19 @@ public class Space {
     final Horizontalcoordinate Hpos;
 
     public Space(int vpos, int hpos) {
-        assert  vpos < 9;
-        assert  vpos > 0;
-
-        assert hpos < 9;
-        assert hpos > 0;
-
-
         this.black = (vpos+hpos)%2==0;
         Vpos = vpos;
-        Hpos = Horizontalcoordinate.values()[hpos];
+        Hpos = Horizontalcoordinate.values()[hpos%8];
     }
 
-    public String color() {
-        if (piece == null) return black? "[#]" : "[ ]";
-        else return "["+piece.toString()+"]";
-    }
-
-    public String pedantic(){
-        return " "+Hpos+ (Vpos+1)+" ";
+    public String info() {
+        return "this is "+Hpos+ (Vpos+1)+", and this is a "+ (black?"black":"white")+" square";
     }
 
     @Override
     public String toString() {
-        return "this is "+Hpos+ (Vpos+1)+", and this is a "+ (black?"black":"white")+" square";
+
+        if (piece == null) return black? "[#]" : "[ ]";
+        else return "["+piece.toString()+"]";
     }
 }
