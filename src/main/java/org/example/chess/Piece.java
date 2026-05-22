@@ -4,36 +4,19 @@ import javafx.util.Pair;
 
 public class Piece {
 
-    private char piece;
-    // p (pawn), b (bishop), k (knight), r (rook), Q (queen), K (king)
-    final boolean black;
+    PieceName piece;
+    Integer x;
+    Integer y;
 
-    private Piece(boolean black, char piece) {
-        this.black = black;
+    public Piece (PieceName piece){
+        this.piece = piece;
     }
 
-    public Piece setPawn (boolean black){
-        return new Piece(black, 'p');
-    }
+    public boolean putIn(Board board, int x, int y){
+        if(x <= board.chessboard[0].length && y <= board.chessboard.length)
+            board.chessboard[x][y].piece=this;
+        return false;
 
-    public Piece setBishop (boolean black){
-        return new Piece(black, 'b');
-    }
-
-    public Piece setKnight (boolean black){
-        return new Piece(black, 'k');
-    }
-
-    public Piece setRook (boolean black){
-        return new Piece(black, 'r');
-    }
-
-    public Piece setQueen (boolean black){
-        return new Piece(black, 'Q');
-    }
-
-    public Piece setKing (boolean black){
-        return new Piece(black, 'K');
     }
 
     @Override

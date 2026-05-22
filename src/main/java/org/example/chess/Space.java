@@ -6,7 +6,7 @@ public class Space {
 
 
     final boolean black;
-    Piece piece;
+    Piece piece=null;
     final int Vpos;
     final Horizontalcoordinate Hpos;
 

@@ -1,8 +1,6 @@
 package org.example.chess;
 
 import javafx.util.Pair;
-
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 
 import static org.example.chess.Horizontalcoordinate.*;
@@ -27,11 +25,10 @@ public class Board {
         chessboard= construction.stream().map(u -> u.toArray(new Space[0])).toArray(Space[][]::new);
     }
 
-    public void printBoard(){int charvalue= "A".charAt(0);
-        String next = String.valueOf( (char) (charvalue + 1));
+    public void printBoard(){
         System.out.print("    ");
         for (int x = 0; x<chessboard[0].length; x++){
-            System.out.print((char) (charvalue + x)+ "  ");
+            System.out.print((char) ((x% 26)+65)+ "  ");
         }
         System.out.println();
         for (int x = chessboard.length-1; x>=0; x--) {
@@ -46,7 +43,8 @@ public class Board {
 
 
     public static void main(String[] args) {
-        Board b = new Board(8,8);
+        Board b = new Board(8,27);
+
         b.printBoard();
     }
 }
