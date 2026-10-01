@@ -14,6 +14,10 @@ public class Board {
     }
 
     public Board(int height, int width) {
+        assert height > 1;
+        assert width > 1;
+        if (height%2 != 0) height++;
+        if (width%2 != 0) width++;
         ArrayList<ArrayList<Space>> construction = new ArrayList<>(new ArrayList<>());
         for (int vert = 0; vert < height; vert++){
             construction.add(new ArrayList<>());
@@ -32,12 +36,39 @@ public class Board {
         }
         System.out.println();
         for (int x = chessboard.length-1; x>=0; x--) {
+            if (chessboard.length>9 && (x+1) < 10) System.out.print(0);
             System.out.print((x+1)+ "  ");
             for (int y = 0; y < chessboard[x].length; y++) {
                 System.out.print(chessboard[x][y]);
             }
             System.out.println();
         }
+    }
+
+    @Override
+    public String toString(){
+        String ret="    ";
+        for (int x = 0; x<chessboard[0].length; x++){
+            ret +=(char) ((x% 26)+65)+ "  ";
+        }
+        ret+="\n";
+        for (int x = chessboard.length-1; x>=0; x--) {
+            if (chessboard.length>9 && (x+1) < 10) ret+="0";
+            ret += (x+1)+ "  ";
+            for (int y = 0; y < chessboard[x].length; y++) {
+                ret += chessboard[x][y];
+            }
+            ret += "\n";
+        }
+        return ret;
+    }
+
+    /*
+        metodo che controlla se la linea di movimento è occupata
+        deve tenere conto se la posizione finale è occupata da un altra pedina che può mangiare
+    */
+    public boolean occupiedPath(int startX, int startY, int endx, int endY){
+        return true;
     }
 
 

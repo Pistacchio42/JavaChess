@@ -18,16 +18,18 @@ public class Player {
 
     //il giocatore ha i pezzi e sa come è messo il campo.
     public void getAndPlacePieces(){
-        Pair <Piece[], Piece[]> pieces = Piece.getPieceList(this.black);
+        Pair <Piece[], Piece[]> pieces = Piece.getPieceList(this.black, board.chessboard[0].length);
+
         Piece[] pawns = pieces.getKey();
         Piece[] theOtherOnes = pieces.getValue();
 
         for (int i =0; i < pawns.length; i++){
-            pawns[i].putIn(board,black?board.chessboard[0].length-2:1,i);
+            pawns[i].putIn(board,black?board.chessboard.length-2:1,i);
         }
-        for (int i =0; i < pawns.length; i++){
-            theOtherOnes[i].putIn(board,black?board.chessboard[0].length-1:0,i);
+        for (int i =0; i < theOtherOnes.length; i++){
+            theOtherOnes[i].putIn(board,black?board.chessboard.length-1:0,i);
         }
-
     }
+
+    public void movePiece(Horizontalcoordinate initX, int initY,Horizontalcoordinate finalX, int finalY){}
 }

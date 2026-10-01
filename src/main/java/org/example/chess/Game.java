@@ -6,7 +6,7 @@ public class Game {
 
     //dei giocatori chiede il nome, prima al bianco poi al nero.
     public static void main(String[] args) {
-        Board b = new Board(8,8);
+        Board b = new Board(6,6);
         Player G1 = new Player(false, b);
         Player G2 = new Player(true, b);
         b.printBoard();

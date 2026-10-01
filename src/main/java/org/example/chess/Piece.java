@@ -1,62 +1,74 @@
 package org.example.chess;
 
 import javafx.util.Pair;
+import org.example.chess.pieces.*;
+
+import java.util.ArrayList;
 
 import static org.example.chess.PieceName.*;
-import static org.example.chess.PieceName.b;
 
 public class Piece {
 
-    PieceName piece;
-    Integer x;
-    Integer y;
-    final boolean black;
+    public Integer x;
+    public Integer y;
+    public final boolean black;
 
-    PieceName promotion=null;
     boolean eaten =false;
 
-    public Piece (PieceName piece, boolean black){
-        this.piece = piece;
+    public Piece (boolean black){
         this.black = black;
     }
 
     public boolean putIn(Board board, int x, int y){
-        if(x <= board.chessboard[0].length && y <= board.chessboard.length)
+        if(x <= board.chessboard.length && y <= board.chessboard[0].length)
             board.chessboard[x][y].piece=this;
         return false;
-
     }
 
-    public static Pair<Piece[],Piece[]> getPieceList(boolean black){
-        Piece[] pawnsRow = new Piece[]{new Piece(p, black), new Piece(p, black), new Piece(p, black), new Piece(p, black), new Piece(p, black), new Piece(p, black), new Piece(p, black), new Piece(p, black)};
-        Piece[] theOtherStuff = new Piece[]{new Piece(r, black), new Piece(k, black), new Piece(b, black), new Piece(K, black), new Piece(Q, black), new Piece(b, black), new Piece(k, black), new Piece(r, black)};
+    public static Pair<Piece[],Piece[]> getPieceList(boolean black, int chessboardLength){
+        ArrayList<Piece> pawns = new ArrayList<>();
+        for (int i =0; i<chessboardLength; i++) pawns.add( new Pawn(black));
+        Piece[] pawnsRow = pawns.toArray(new Piece[0]);
+        Piece[] theOtherStuff = theOtherStuff(chessboardLength, black);
         return new Pair<>(pawnsRow,theOtherStuff);
+    }
+
+    private static Piece[] theOtherStuff(int chessboardLength, boolean black) {
+        //rkb rk KQ kr bkr
+        ArrayList <Piece> otherStuff = new ArrayList<>();
+        int iter = (chessboardLength/2) -1;
+        ArrayList <Piece> repetition = new ArrayList<>();
+
+        if (chessboardLength > 2) {
+            for (int i =0 ; i < iter; i++){
+                switch (i%3){
+                    case 0: repetition.add( new Rook(black));
+                        break;
+                    case 1: repetition.add( new Knight(black));
+                        break;
+                    case 2: repetition.add( new Bishop(black));
+                        break;
+                    default: throw new RuntimeException();
+                }
+            }
+            for (Piece p : repetition) otherStuff.add(p);
+        }
+        otherStuff.add(new King(black));
+        otherStuff.add(new Queen(black));
+
+        if (chessboardLength > 2) {
+            for (Piece p : repetition.reversed()) otherStuff.add(p);
+        }
+
+        return otherStuff.toArray(new Piece[0]);
+    }
+
+    public boolean legalPosition(int modX, int modYN){
+        return false;
     }
 
     @Override
     public String toString() {
-        switch (piece){
-            case p: return black?"\u001B[35mp\u001B[0m":"\u001B[33mp\u001B[0m";
-            case r: return black?"\u001B[35mr\u001B[0m":"\u001B[33mr\u001B[0m";
-            case k: return black?"\u001B[35mk\u001B[0m":"\u001B[33mk\u001B[0m";
-            case b: return black?"\u001B[35mb\u001B[0m":"\u001B[33mb\u001B[0m";
-            case Q: return black?"\u001B[35mQ\u001B[0m":"\u001B[33mQ\u001B[0m";
-            case K: return black?"\u001B[35mK\u001B[0m":"\u001B[33mK\u001B[0m";
-        }
-        return " ";
-    }
-
-    public String toString(boolean pedantic){
-        String me="";
-        switch (piece){
-            case p: me = "pawn"; break;
-            case r: me = "rook"; break;
-            case k: me = "knight"; break;
-            case b: me = "bishop"; break;
-            case Q: me = "Queen"; break;
-            case K: me = "King"; break;
-            default: me = "error";
-        }
-        return "this is a "+(black?"black ":"white ")+me;
+        return "?";
     }
 }
