@@ -13,5 +13,17 @@ public class Knight extends Piece {
         return (super.black)?"\u001B[35mk\u001B[0m":"\u001B[33mk\u001B[0m";
     }
 
+    @Override
+    public boolean legalPosition(int modX, int modY) {
+        //mossa legale del cavallo
+        /*
+         * [ ][x][ ][x][ ]
+         * [x][ ][ ][ ][x]
+         * [ ][ ][C][ ][ ]
+         * [x][ ][ ][ ][x]
+         * [ ][x][ ][x][ ]
+        * */
+        return (modX== super.x) != (modY == super.y);
+    }
 
 }

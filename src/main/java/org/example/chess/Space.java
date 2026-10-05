@@ -26,4 +26,26 @@ public class Space {
         if (piece == null) return black? "[#]" : "[ ]";
         else return "["+piece.toString()+"]";
     }
+
+    public Piece getPiece() {
+        return this.piece;
+    }
+
+    public Piece removePiece() {
+        Piece p = this.piece;
+        this.piece=null;
+        return p;
+    }
+
+    public boolean put(Piece piece) {
+        if(this.piece== null) {
+            this.piece = piece;
+            return true;
+        }
+        else if (this.piece.black== piece.black) return false;
+        else {
+            this.piece = piece;
+            return true;
+        }
+    }
 }

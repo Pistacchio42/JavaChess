@@ -1,7 +1,6 @@
 package org.example.chess;
 import javafx.util.Pair;
-
-import static org.example.chess.PieceName.*;
+import org.example.chess.pieces.Rook;
 
 public class Player {
 
@@ -14,6 +13,13 @@ public class Player {
         this.black=black;
         this.board=board;
         getAndPlacePieces();
+    }
+
+    public Player(boolean black, Board board,boolean test){
+        this.black=black;
+        this.board=board;
+        if (!test) getAndPlacePieces();
+        else getAndPlaceTest();
     }
 
     //il giocatore ha i pezzi e sa come è messo il campo.
@@ -31,5 +37,16 @@ public class Player {
         }
     }
 
-    public void movePiece(Horizontalcoordinate initX, int initY,Horizontalcoordinate finalX, int finalY){}
+    public void getAndPlaceTest(){
+        new Rook (this.black).putIn(board, 1, 1);
+
+    }
+
+    public boolean movePiece(Horizontalcoordinate initX, int initY,Horizontalcoordinate finalX, int finalY){
+        if (board.occupiedPath(initX, initY, finalX, finalY)) return false;
+        Piece piece = board.get(initX,initY);
+        if(piece== null) return false;
+        return board.put(piece,finalX,finalY);
+
+    }
 }
